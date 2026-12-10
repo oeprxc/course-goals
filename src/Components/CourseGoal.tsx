@@ -9,8 +9,10 @@ type CourseGoalProps = {
 const CourseGoal = ({ title, children }: CourseGoalProps) => {
   return (
     <>
-      <h3>{title}</h3>
-      <p>{children}</p>
+      <div className="courseGoalText">
+        <h3>{title}</h3>
+        {children}
+      </div>
     </>
   );
 };

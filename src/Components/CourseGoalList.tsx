@@ -4,9 +4,11 @@ import { type CourseGoal as MyCourseGoal } from "../App.tsx";
 
 type CourseGoalListProps = {
   goals: MyCourseGoal[];
+
+  onDeleteGoal: (id: number) => void,
 };
 
-const CourseGoalList = ({ goals }: CourseGoalListProps) => {
+const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
   return (
     <>
       <div className="goalsContainer">
@@ -15,7 +17,7 @@ const CourseGoalList = ({ goals }: CourseGoalListProps) => {
             <CourseGoal title={goal.title}>
               <p>{goal.description}</p>
             </CourseGoal>
-            <button>Delete Goal</button>
+            <button onClick={() => onDeleteGoal(goal.id)}>Delete Goal</button>
           </div>
         ))}
       </div>
