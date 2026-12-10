@@ -1,23 +1,24 @@
- * {
+* {
   margin: 0;
   padding: 0;
   outline: none;
   box-sizing: border-box;
- }
+}
 
- html {
+html {
   font-size: 62.5%;
- }
+}
 
- :root {
+:root {
   --font-size: 1.8rem;
   --bg-primary: white;
   --bg-secondary: black;
   --text-primary: black;
- }
+}
 
- body {
+body {
   font-size: var(--font-size);
   background-color: var(--bg-primary);
-  color: var(--text-primary)
- }
+  color: var(--text-primary);
+  font-family: "Roboto", sans-serif;
+}
