@@ -9,6 +9,8 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
   const [userGoal, setUserGoal] = useState("");
   const [userSummary, setUserSummary] = useState("");
 
+  const [errorMessage, setErrorMessage] = useState("")
+
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -16,9 +18,10 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
     const enteredSummaryInput = userSummary.trim();
 
     if (enteredGoalInput === "" || enteredSummaryInput === "") {
-      alert("Both fields are required");
+     setErrorMessage("This field is required")
       return;
     } else {
+      setErrorMessage("")
      setUserGoal("")
      setUserSummary("")
       onAddGoal(enteredGoalInput, enteredSummaryInput);
@@ -39,6 +42,7 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
               value={userGoal}
               onChange={(event) => setUserGoal(event.target.value)}
             />
+            <p style={{color: "red"}}>{errorMessage}</p>
           </label>
 
           <label htmlFor="summary">
@@ -50,6 +54,7 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
               value={userSummary}
               onChange={(event) => setUserSummary(event.target.value)}
             />
+              <p style={{color: "red"}}>{errorMessage}</p>
           </label>
 
           <button>Add Goal</button>
