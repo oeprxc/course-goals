@@ -12,6 +12,8 @@ const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
   return (
     <>
       <div className="goalsContainer">
+
+       
         {goals.map((goal) => (
           <div className="goalsCard" key={goal.id}>
             <CourseGoal title={goal.title}>
@@ -20,7 +22,7 @@ const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
             <button onClick={() => onDeleteGoal(goal.id)}>Delete Goal</button>
           </div>
         ))}
-      </div>
+        </div>
     </>
   );
 };
