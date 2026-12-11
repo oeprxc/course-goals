@@ -28,10 +28,14 @@ const App = () => {
   // Delete goal function
 
   const handleDeleteGoal = (id: number) => {
-    
-   setGoals(prev => prev.filter((goals) => goals.id !== id))
-    
-  }
+    const goalToDelete = goals.find((goal) => goal.id === id);
+    const confirmDelete = window.confirm(
+      `Delete "${goalToDelete?.title ?? "this goal"}"?`,
+    );
+
+    if (!confirmDelete) return;
+    setGoals((prev) => prev.filter((goals) => goals.id !== id));
+  };
 
   return (
     <>
@@ -42,7 +46,7 @@ const App = () => {
 
         <NewGoal onAddGoal={handleAddGoals} />
 
-        <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal}/>
+        <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
       </main>
     </>
   );
