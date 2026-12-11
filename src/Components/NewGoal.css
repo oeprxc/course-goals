@@ -5,7 +5,7 @@ form {
 input {
   display: block;
   width: 100%;
-  padding: 1rem 2rem;
+  padding: 1rem;
   border-radius: 1rem;
   border: 1px solid black;
   margin-top: 0.2rem;
@@ -14,20 +14,19 @@ input {
 textarea {
   display: block;
   width: 100%;
-  padding: 1rem 2rem;
+  padding: 1rem;
   min-height: 10vh;
   border-radius: 1rem;
   margin-top: 0.2rem;
+  font-size: 1.5rem;
 }
 
 input::placeholder {
   color: var(--text-primary);
   font-size: 1.5rem;
 }
-
 textarea::placeholder {
   color: var(--text-primary);
-  font-size: 1.5rem;
 }
 
 form button {
