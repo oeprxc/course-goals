@@ -1,0 +1,42 @@
+form {
+  width: 100%;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  border: 1px solid black;
+  margin-top: 0.2rem;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 1rem 2rem;
+  min-height: 10vh;
+  border-radius: 1rem;
+  margin-top: 0.2rem;
+}
+
+input::placeholder {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+textarea::placeholder {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+form button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid black;
+  font-size: 1.6rem;
+  cursor: pointer;
+  font-weight: 600;
+}

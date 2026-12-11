@@ -1,5 +1,5 @@
 import { type SubmitEvent, useState } from "react";
-import "./Header.css";
+import "./NewGoal.css";
 
 type NewGoalProps = {
   onAddGoal: (userGoal: string, userSummary: string) => void;
@@ -35,7 +35,7 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
               type="text"
               id="goal"
               name="goal"
-              placeholder="Enter your course goal"
+              placeholder="Enter your course goal..."
               value={userGoal}
               onChange={(event) => setUserGoal(event.target.value)}
             />
@@ -46,7 +46,7 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
             <textarea
               name="summary"
               id="summary"
-              placeholder="Enter summary"
+              placeholder="Enter summary..."
               value={userSummary}
               onChange={(event) => setUserSummary(event.target.value)}
             />

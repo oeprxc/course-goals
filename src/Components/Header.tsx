@@ -12,7 +12,7 @@ type HeaderProps = {
 const Header = ({ image, children }: HeaderProps) => {
   return (
     <>
-      <div className="image">
+      <div className="image" style={{marginBottom: "1rem"}}>
         <img src={image.src} alt={image.alt} />
          {children}
       </div>

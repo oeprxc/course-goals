@@ -39,6 +39,8 @@ const App = () => {
 
   return (
     <>
+
+    <div className="container">
       <main>
         <Header image={{ src: GoalImage, alt: "Picture of goals" }}>
           <h1> A list of your course goals</h1>
@@ -48,6 +50,7 @@ const App = () => {
 
         <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
       </main>
+      </div>
     </>
   );
 };
