@@ -12,7 +12,8 @@ const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
   return (
     <>
       <div className="goalsContainer">
-
+       
+      {goals.length === 0 && <p>No course goals yet!</p>}
        
         {goals.map((goal) => (
           <div className="goalsCard" key={goal.id}>
