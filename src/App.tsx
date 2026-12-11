@@ -14,14 +14,14 @@ export type CourseGoal = {
 const App = () => {
   const [goals, setGoals] = useState<CourseGoal[]>([]);
 
-  const handleAddGoals = (userGoal: string, userSummary: string) => {
+  const handleAddGoal = (userGoal: string, userSummary: string) => {
     setGoals((prev) => {
-      const newGoals: CourseGoal = {
+      const newGoal: CourseGoal = {
         id: Math.random(),
         title: userGoal,
         description: userSummary,
       };
-      return [...prev, newGoals];
+      return [...prev, newGoal];
     });
   };
 
@@ -34,7 +34,7 @@ const App = () => {
     );
 
     if (!confirmDelete) return;
-    setGoals((prev) => prev.filter((goals) => goals.id !== id));
+    setGoals((prev) => prev.filter((goal) => goal.id !== id));
   };
 
   return (
@@ -46,7 +46,7 @@ const App = () => {
           <h1> A list of your course goals</h1>
         </Header>
 
-        <NewGoal onAddGoal={handleAddGoals} />
+        <NewGoal onAddGoal={handleAddGoal} />
 
         <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
       </main>
