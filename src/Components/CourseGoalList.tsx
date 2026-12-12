@@ -21,7 +21,7 @@ const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
             <CourseGoal title={goal.title}>
               <p>{goal.description}</p>
             </CourseGoal>
-            <FaTrash onClick={() => onDeleteGoal(goal.id)} className="trashBtn"/>
+            <FaTrash onClick={() => onDeleteGoal(goal.id)} className="trashBtn" size={20}/>
           </div>
         ))}
         </div>

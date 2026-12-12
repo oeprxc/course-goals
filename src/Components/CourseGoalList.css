@@ -4,7 +4,7 @@
   gap: 1rem;
   margin-top: 1.5rem;
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: break-word !important;
 }
 
 .goalsCard {
@@ -20,6 +20,7 @@
   transition: transform 0.3s ease;
   cursor: pointer;
    position: relative;
+   min-width: 0;
 }
 
 .goalsCard:hover {
@@ -32,7 +33,6 @@
 }
 
 .trashBtn {
-  size: 20;
   cursor: pointer;
   flex-shrink: 0;
   position: absolute;
