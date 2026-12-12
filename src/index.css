@@ -21,4 +21,5 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: "Roboto", sans-serif;
+  line-height: 1.4;
 }
