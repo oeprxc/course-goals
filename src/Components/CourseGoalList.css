@@ -1,5 +1,5 @@
 .goalsContainer {
-   display: grid;
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 1rem;
   margin-top: 2rem;
@@ -17,13 +17,24 @@
   align-items: flex-start;
   gap: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.goalsCard:hover {
+  transform: translateY(-5px);
 }
 
 .goalsCard p {
-     overflow-wrap: anywhere !important;
+  overflow-wrap: anywhere !important;
 }
 
 .goalsCard button {
-    white-space: nowrap;
-    cursor: pointer;
+  white-space: nowrap;
+}
+
+.trashBtn {
+  size: 20;
+  cursor: pointer;
+  flex-shrink: 0;
 }

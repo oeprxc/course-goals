@@ -1,6 +1,7 @@
 import "./CourseGoalList.css";
 import CourseGoal from "./CourseGoal.tsx";
 import { type CourseGoal as MyCourseGoal } from "../App.tsx";
+import { FaTrash } from "react-icons/fa";
 
 type CourseGoalListProps = {
   goals: MyCourseGoal[];
@@ -20,7 +21,7 @@ const CourseGoalList = ({ goals, onDeleteGoal }: CourseGoalListProps) => {
             <CourseGoal title={goal.title}>
               <p>{goal.description}</p>
             </CourseGoal>
-            <button onClick={() => onDeleteGoal(goal.id)}>Delete Goal</button>
+            <FaTrash onClick={() => onDeleteGoal(goal.id)} className="trashBtn"/>
           </div>
         ))}
         </div>
