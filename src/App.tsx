@@ -17,6 +17,7 @@ const App = () => {
 
   const handleAddGoal = (userGoal: string, userSummary: string) => {
     setGoals((prev) => {
+      if(prev.length >= 9) return prev;
       const newGoal: CourseGoal = {
         id: Math.random(),
         title: userGoal,
@@ -38,29 +39,36 @@ const App = () => {
     setGoals((prev) => prev.filter((goal) => goal.id !== id));
   };
 
-  let warningMessage: ReactNode
+  let warningMessage: ReactNode;
 
-  if( goals.length >= 4) {
-    warningMessage = <InfoBox mode="warning">
-      Big list! Try finishing a few before adding more.
-    </InfoBox>
+  if (goals.length >= 9) {
+    warningMessage = (
+      <InfoBox mode="error">
+        Goal limit reached. Finish some first.
+      </InfoBox>
+    );
+  } else if (goals.length >= 4) {
+    warningMessage = (
+      <InfoBox mode="warning">
+        Big list! Try finishing a few before adding more.
+      </InfoBox>
+    );
   }
 
   return (
     <>
+      <div className="container">
+        <main>
+          <Header image={{ src: GoalImage, alt: "Picture of goals" }}>
+            <h1> A list of your course goals</h1>
+          </Header>
 
-    <div className="container">
-      <main>
-        <Header image={{ src: GoalImage, alt: "Picture of goals" }}>
-          <h1> A list of your course goals</h1>
-        </Header>
+          <NewGoal onAddGoal={handleAddGoal} />
 
-        <NewGoal onAddGoal={handleAddGoal} />
+          {warningMessage}
 
-        {warningMessage}
-
-        <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
-      </main>
+          <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
+        </main>
       </div>
     </>
   );
