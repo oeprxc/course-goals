@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import "./App.css";
 import GoalImage from "./assets/image/goals.png";
 import Header from "./Components/Header.tsx";
 import NewGoal from "./Components/NewGoal.tsx";
 import CourseGoalList from "./Components/CourseGoalList.tsx";
+import InfoBox from "./Components/InfoBox.tsx";
 
 export type CourseGoal = {
   title: string;
@@ -37,6 +38,14 @@ const App = () => {
     setGoals((prev) => prev.filter((goal) => goal.id !== id));
   };
 
+  let warningMessage: ReactNode
+
+  if( goals.length >= 4) {
+    warningMessage = <InfoBox mode="warning">
+      Big list! Try finishing a few before adding more.
+    </InfoBox>
+  }
+
   return (
     <>
 
@@ -47,6 +56,8 @@ const App = () => {
         </Header>
 
         <NewGoal onAddGoal={handleAddGoal} />
+
+        {warningMessage}
 
         <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
       </main>
