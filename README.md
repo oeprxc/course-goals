@@ -109,6 +109,6 @@ Before moving on to the next section, I decided to **rebuild the project from sc
 
 ## Author
 
-**oeprxc**
+**Precious Emmanuel**
 
 - GitHub: [@oeprxc](https://github.com/oeprxc)
