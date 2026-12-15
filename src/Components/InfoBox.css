@@ -18,10 +18,12 @@
   border-color: #f59e0b;
   background-color: #fff7e6;
   color: #92400e;
+  border-radius: 0.4rem;
 }
 
 .warningBox.error {
   background-color: #fef2f2;
   border-color: #dc2626;
   color: #991b1b;
+  border-radius: 0.4rem;
 }
