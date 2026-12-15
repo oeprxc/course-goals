@@ -8,22 +8,24 @@ type NewGoalProps = {
 const NewGoal = ({ onAddGoal }: NewGoalProps) => {
   const [userGoal, setUserGoal] = useState("");
   const [userSummary, setUserSummary] = useState("");
-
-  const [errorMessage, setErrorMessage] = useState("")
+  
+  const [goalError, setGoalError] = useState("");
+  const [summaryError, setSummaryError] = useState("");
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     const enteredGoalInput = userGoal.trim();
     const enteredSummaryInput = userSummary.trim();
 
     if (enteredGoalInput === "" || enteredSummaryInput === "") {
-     setErrorMessage("This field is required")
+      setGoalError(enteredGoalInput === "" ? "This field is required" : "");
+      setSummaryError(
+        enteredSummaryInput === "" ? "This field is required" : ""
+      );
       return;
     } else {
-      setErrorMessage("")
-     setUserGoal("")
-     setUserSummary("")
+      setUserGoal("");
+      setUserSummary("");
       onAddGoal(enteredGoalInput, enteredSummaryInput);
     }
   };
@@ -40,11 +42,16 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
               name="goal"
               placeholder="Enter your course goal..."
               value={userGoal}
-              onChange={(event) => setUserGoal(event.target.value)}
+              className={goalError ? "inputError" : ""}
+              style={goalError ? { border: "2px solid red" } : undefined}
+              aria-invalid={goalError ? true : false}
+              onChange={(event) => {
+                setUserGoal(event.target.value);
+                setGoalError("");
+              }}
             />
-            <p style={{color: "red"}}>{errorMessage}</p>
+            {goalError && <p className="errorText">{goalError}</p>}
           </label>
-
           <label htmlFor="summary">
             Summary
             <textarea
@@ -52,11 +59,16 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
               id="summary"
               placeholder="Enter summary..."
               value={userSummary}
-              onChange={(event) => setUserSummary(event.target.value)}
+              className={summaryError ? "inputError" : ""}
+              style={summaryError ? { border: "2px solid red" } : undefined}
+              aria-invalid={summaryError ? true : false}
+              onChange={(event) => {
+                setUserSummary(event.target.value);
+                setSummaryError("");
+              }}
             />
-              <p style={{color: "red"}}>{errorMessage}</p>
+            {summaryError && <p className="errorText">{summaryError}</p>}
           </label>
-
           <button>Add Goal</button>
         </form>
       </div>
