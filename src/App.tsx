@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import "./App.css";
 import GoalImage from "./assets/image/goals.png";
 import Header from "./Components/Header.tsx";
@@ -13,11 +13,14 @@ export type CourseGoal = {
 };
 
 const App = () => {
-  const [goals, setGoals] = useState<CourseGoal[]>([]);
+  const [goals, setGoals] = useState<CourseGoal[]>(() => {
+    const savedGoals = localStorage.getItem("goals");
+    return savedGoals ? (JSON.parse(savedGoals) as CourseGoal[]) : [];
+  });
 
   const handleAddGoal = (userGoal: string, userSummary: string) => {
     setGoals((prev) => {
-      if(prev.length >= 9) return prev;
+      if (prev.length >= 9) return prev;
       const newGoal: CourseGoal = {
         id: Math.random(),
         title: userGoal,
@@ -26,6 +29,10 @@ const App = () => {
       return [...prev, newGoal];
     });
   };
+
+  useEffect(() => {
+    localStorage.setItem("goals", JSON.stringify(goals));
+  }, [goals]);
 
   // Delete goal function
 
@@ -43,9 +50,7 @@ const App = () => {
 
   if (goals.length >= 9) {
     warningMessage = (
-      <InfoBox mode="error">
-        Goal limit reached. Finish some first.
-      </InfoBox>
+      <InfoBox mode="error">Goal limit reached. Finish some first.</InfoBox>
     );
   } else if (goals.length >= 4) {
     warningMessage = (
