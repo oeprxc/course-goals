@@ -18,9 +18,8 @@
   gap: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s ease;
-  cursor: pointer;
-   position: relative;
-   min-width: 0;
+  position: relative;
+  min-width: 0;
 }
 
 .goalsCard:hover {
@@ -32,9 +31,17 @@
   min-width: 0 !important;
 }
 
-.trashBtn {
-  cursor: pointer;
+.cardIcons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
   flex-shrink: 0;
   position: absolute;
   right: 5px;
+}
+
+.editBtn,
+.trashBtn {
+  cursor: pointer;
 }
