@@ -15,6 +15,8 @@ A course goals tracker built with **React** and **TypeScript**. Add your learnin
 - Friendly empty state: "No course goals yet!"
 - Responsive layout: two columns on larger screens, one column on phones
 - Long words wrap inside the card instead of breaking the layout
+- Goal limit alerts: displays a warning box at 4+ goals and an error message at the 9-goal cap
+- Persist user course goals with localStorage so data stays saved on refresh
 
 ---
 
