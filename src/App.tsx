@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
-import "./App.css";
 import GoalImage from "./assets/image/goals.png";
 import Header from "./Components/Header.tsx";
 import NewGoal from "./Components/NewGoal.tsx";
 import CourseGoalList from "./Components/CourseGoalList.tsx";
 import InfoBox from "./Components/InfoBox.tsx";
+import CourseGoal from "./Components/CourseGoal.tsx";
+import "./App.css";
 
 export type CourseGoal = {
   title: string;
@@ -28,6 +29,22 @@ const App = () => {
       };
       return [...prev, newGoal];
     });
+  };
+
+  const [editingGoal, setEditingGoal] = useState<CourseGoal | null>(null);
+
+  const handleEditGoal = (goal: CourseGoal) => {
+    setEditingGoal(goal);
+  };
+
+  const updateEditingGoal = (title: string, description: string) => {
+    if (!editingGoal) return;
+    setGoals(
+      goals.map((goal) =>
+        goal.id === editingGoal?.id ? { ...goal, title, description } : goal,
+      ),
+    );
+    setEditingGoal(null);
   };
 
   useEffect(() => {
@@ -72,7 +89,7 @@ const App = () => {
 
           {warningMessage}
 
-          <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} />
+          <CourseGoalList goals={goals} onDeleteGoal={handleDeleteGoal} onEditGoal={handleEditGoal} />
         </main>
       </div>
     </>
