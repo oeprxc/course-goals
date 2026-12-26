@@ -82,7 +82,7 @@ const NewGoal = ({ onAddGoal, onUpdateGoal, editingGoal }: NewGoalProps) => {
             />
             {summaryError && <p className="errorText">{summaryError}</p>}
           </label>
-          <button>Add Goal</button>
+          <button>{editingGoal ? "Save Changes" : "Add Goal"}</button>
         </form>
       </div>
     </>
