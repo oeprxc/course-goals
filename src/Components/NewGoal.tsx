@@ -1,14 +1,25 @@
-import { type SubmitEvent, useState } from "react";
+import { type SubmitEvent, useEffect, useState } from "react";
 import "./NewGoal.css";
+import { type CourseGoal } from "../App.tsx";
 
 type NewGoalProps = {
   onAddGoal: (userGoal: string, userSummary: string) => void;
+  onUpdateGoal: (title: string, description: string) => void;
+  editingGoal: CourseGoal | null;
 };
 
-const NewGoal = ({ onAddGoal }: NewGoalProps) => {
+const NewGoal = ({ onAddGoal, onUpdateGoal, editingGoal }: NewGoalProps) => {
   const [userGoal, setUserGoal] = useState("");
   const [userSummary, setUserSummary] = useState("");
-  
+
+  useEffect(() => {
+    if (!editingGoal) return;
+    setUserGoal(editingGoal.title);
+    setUserSummary(editingGoal.description);
+    setGoalError("");
+    setSummaryError("");
+  }, [editingGoal]);
+
   const [goalError, setGoalError] = useState("");
   const [summaryError, setSummaryError] = useState("");
 
@@ -20,14 +31,16 @@ const NewGoal = ({ onAddGoal }: NewGoalProps) => {
     if (enteredGoalInput === "" || enteredSummaryInput === "") {
       setGoalError(enteredGoalInput === "" ? "This field is required" : "");
       setSummaryError(
-        enteredSummaryInput === "" ? "This field is required" : ""
+        enteredSummaryInput === "" ? "This field is required" : "",
       );
       return;
+    } else if (editingGoal) {
+      onUpdateGoal(enteredGoalInput, enteredSummaryInput);
     } else {
-      setUserGoal("");
-      setUserSummary("");
       onAddGoal(enteredGoalInput, enteredSummaryInput);
     }
+    setUserGoal("");
+    setUserSummary("");
   };
 
   return (

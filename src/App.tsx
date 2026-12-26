@@ -85,7 +85,7 @@ const App = () => {
             <h1> A list of your course goals</h1>
           </Header>
 
-          <NewGoal onAddGoal={handleAddGoal} />
+          <NewGoal onAddGoal={handleAddGoal} onUpdateGoal={updateEditingGoal} editingGoal={editingGoal} />
 
           {warningMessage}
 
